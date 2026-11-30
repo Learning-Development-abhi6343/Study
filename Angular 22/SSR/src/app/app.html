@@ -1,0 +1,23 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-6">
+    <div class="w-full max-w-xl rounded-2xl bg-white p-10 text-center shadow-lg">
+        <div class="mb-6 text-6xl">🚀</div>
+
+        <h1 class="mb-3 text-3xl font-bold text-gray-800">
+            Welcomr to Angular 22!
+        </h1>
+
+        <p class="mb-8 text-gray-500">
+            Click the button if you like Angular.
+        </p>
+
+        <button class="rounded-lg bg-blue-600 px-8 py-3 text-lgj font-semibold text-white shadow-2xl p-10" (click)="onLike()">
+            👍 Like
+        </button>
+
+        @if(likeCount() > 0){
+        <p class="mt-5 text-lg font-medium text-green-600">
+            You liked this page {{likeCount()}} times!
+        </p>
+        }
+    </div>
+</div>
