@@ -1,0 +1,69 @@
+<!-- <p>angular-forms works!</p> -->
+<div
+    class="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-300 via-indigo-200 to-purple-300 flex items-center justify-center px-4 py-10">
+
+    <div class="relative w-full max-w-2xl bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-10">
+        <app-lifecycle [name]="'Sushma'"/>
+        <!-- heading -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">
+                Create Account
+            </h1>
+            <p class="mt-2 font-semibold text-gray-500">
+                Register using Agular 22 Signal Forms
+            </p>
+        </div>
+
+        <!-- signal form -->
+        <form class="space-y-5" [formRoot]="profileForm">
+            <!-- name -->
+            <div>
+                <label for="name" class="block text-sm form-medium text-gray-700 mb-2">
+                    Name
+                </label>
+                <input type="text" placeholder="Enter your name" [formField]="profileForm.name"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                @if(profileForm.name().touched() && profileForm.name().invalid()){
+                <p class="mt-2 text-sm text-red-600">
+                    Name is required
+                    <!-- {{profileForm.name().errors()[0].message}} -->
+                </p>
+                }
+            </div>
+
+            <!-- email -->
+            <div>
+                <label for="email" class="block text-sm form-medium text-gray-700 mb-2">
+                    Email
+                </label>
+                <input type="email" placeholder="Enter your email" [formField]="profileForm.email"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                @if(profileForm.email().touched() && profileForm.email().invalid()){
+                <p class="mt-2 text-sm text-red-600">
+                    Please enter a valid email
+                </p>
+                }
+            </div>
+
+            <!-- password -->
+            <div>
+                <label for="password" class="block text-sm form-medium text-gray-700 mb-2">
+                    Pasword
+                </label>
+                <input type="password" placeholder="Enter your password" [formField]="profileForm.password"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                @if(profileForm.password().touched() && profileForm.password().invalid()){
+                <p class="mt-2 text-sm text-red-600">
+                    Password must be at least 6 characters
+                </p>
+                }
+            </div>
+
+            <!-- submit button -->
+            <button type="submit"
+                class="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                Create Account
+            </button>
+        </form>
+    </div>
+</div>

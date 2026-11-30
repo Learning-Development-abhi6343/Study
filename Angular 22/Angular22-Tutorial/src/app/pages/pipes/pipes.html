@@ -1,0 +1,191 @@
+<!-- <p>pipes works!</p>
+<h2>{{title | uppercase}}</h2>
+
+<div>
+    @for(post of posts | async; track post.id){
+    <p>{{post.title}}</p>
+    }
+</div>
+
+<p>{{price | currency: 'EUR'}}</p>
+<p>{{today | date: 'medium'}}</p>
+<p>{{price | number: '1.2-2'}}</p>
+<p>
+    {{
+    items | i18nPlural:
+    {
+    '=0': 'No items',
+    '=1': 'One items',
+    'other': '# items',
+    }
+    }}
+</p>
+<p>
+    {{
+    gender | i18nSelect:
+    {
+    male: 'He',
+    female: 'She',
+    other: 'They',
+    }
+    }}
+</p>
+<pre>{{user | json}}</pre>
+<p>{{user | json}}</p>
+
+@for(u of user | keyvalue; track u.key){
+    <p>
+        {{u.key}}:{{u.value}}
+    </p>
+}
+<p>{{title | lowercase}}</p>
+<p>{{discount | percent}}</p>
+<p>{{title | slice: 0:10}}</p>
+<p>{{title | lowercase | titlecase | slice: 0:12}}</p> -->
+
+<div class="mx-auto max-w-4xl space-y-4 rounded-2xl bg-white p-6 shadow-lg">
+
+    <h2 class="text-2xl font-bold text-gray-800">
+        Angular Built-in Pipes
+    </h2>
+
+    <!-- 1. AsyncPipe -->
+    <section class="rounded-lg bg-blue-50 p-4">
+        <h3 class="mb-2 font-semibold text-blue-700">1. Async Pipe</h3>
+        @for (post of posts | async; track post.id) {
+        <p class="text-gray-700">Post Title: {{ post.title }}</p>
+        }
+    </section>
+
+    <!-- 2. CurrencyPipe -->
+    <section class="rounded-lg bg-green-50 p-4">
+        <h3 class="mb-2 font-semibold text-green-700">2. Currency Pipe</h3>
+        <p class="text-gray-700">{{ price | currency:'INR' }}</p>
+    </section>
+
+    <!-- 3. DatePipe -->
+    <section class="rounded-lg bg-purple-50 p-4">
+        <h3 class="mb-2 font-semibold text-purple-700">3. Date Pipe</h3>
+        <p>Default: {{ today | date }}</p>
+        <p>Custom: {{ today | date:'dd/MM/yyyy' }}</p>
+        <p>Medium: {{ today | date:'medium' }}</p>
+    </section>
+
+    <!-- 4. DecimalPipe -->
+    <section class="rounded-lg bg-orange-50 p-4">
+        <h3 class="mb-2 font-semibold text-orange-700">4. Decimal Pipe</h3>
+        <p>Default: {{ price | number }}</p>
+        <p>Formatted: {{ price | number:'1.2-2' }}</p>
+    </section>
+
+    <!-- 5. I18nPluralPipe -->
+    <section class="rounded-lg bg-pink-50 p-4">
+        <h3 class="mb-2 font-semibold text-pink-700">5. I18nPlural Pipe</h3>
+        <p>
+            {{ items | i18nPlural: {
+            '=0': 'No items',
+            '=1': 'One item',
+            'other': '# items'
+            } }}
+        </p>
+    </section>
+
+    <!-- 6. I18nSelectPipe -->
+    <section class="rounded-lg bg-indigo-50 p-4">
+        <h3 class="mb-2 font-semibold text-indigo-700">6. I18nSelect Pipe</h3>
+        <p>
+            {{ gender | i18nSelect: {
+            male: 'He',
+            female: 'She',
+            other: 'They'
+            } }}
+        </p>
+    </section>
+
+    <!-- 7. JsonPipe -->
+    <section class="rounded-lg bg-gray-100 p-4">
+        <h3 class="mb-2 font-semibold text-gray-700">7. JSON Pipe</h3>
+        <pre class="overflow-x-auto rounded-md bg-gray-900 p-3 text-sm text-green-300">{{ user | json }}</pre>
+    </section>
+
+    <!-- 8. KeyValuePipe -->
+    <section class="rounded-lg bg-cyan-50 p-4">
+        <h3 class="mb-2 font-semibold text-cyan-700">8. KeyValue Pipe</h3>
+        <div class="space-y-2">
+            @for (item of user | keyvalue; track item.key) {
+            <p class="rounded-md border border-cyan-100 bg-white px-3 py-2 text-gray-700">
+                <span class="font-medium">{{ item.key | titlecase }}:</span>
+                {{ item.value }}
+            </p>
+            }
+        </div>
+    </section>
+
+    <!-- 9. LowerCasePipe -->
+    <section class="rounded-lg bg-teal-50 p-4">
+        <h3 class="mb-2 font-semibold text-teal-700">9. Lowercase Pipe</h3>
+        <p class="text-gray-700">{{ title | lowercase }}</p>
+    </section>
+
+    <!-- 10. PercentPipe -->
+    <section class="rounded-lg bg-yellow-50 p-4">
+        <h3 class="mb-2 font-semibold text-yellow-700">10. Percent Pipe</h3>
+        <p class="text-gray-700">{{ discount | percent }}</p>
+    </section>
+
+    <!-- 11. SlicePipe -->
+    <section class="rounded-lg bg-rose-50 p-4">
+        <h3 class="mb-2 font-semibold text-rose-700">11. Slice Pipe</h3>
+        <p class="text-gray-700">{{ title | slice:0:10 }}</p>
+    </section>
+
+    <!-- 12. TitleCasePipe -->
+    <section class="rounded-lg bg-violet-50 p-4">
+        <h3 class="mb-2 font-semibold text-violet-700">12. TitleCase Pipe</h3>
+        <p class="text-gray-700">{{ title | titlecase }}</p>
+    </section>
+
+    <!-- 13. UpperCasePipe -->
+    <section class="rounded-lg bg-emerald-50 p-4">
+        <h3 class="mb-2 font-semibold text-emerald-700">13. Uppercase Pipe</h3>
+        <p class="font-semibold uppercase text-emerald-800">
+            {{ title | uppercase }}
+        </p>
+    </section>
+
+    <!-- 14. Signal with Pipes -->
+    <section class="rounded-lg bg-blue-50 p-4">
+        <h3 class="mb-2 font-semibold text-blue-700">14. Signal with Pipes </h3>
+        <p class="text-gray-700">{{ cost() | currency:'INR' }}</p>
+        <p class="text-gray-700">{{ total() | currency:'INR' }}</p>
+    </section>
+
+    <!-- 15. Control flow block with Pipes -->
+    <section class="rounded-lg bg-yellow-50 p-4">
+        <h3 class="mb-2 font-semibold text-yellow-700">15. Control flow block with Pipes </h3>
+        @if(user){
+        @for(u of user | keyvalue; track u.key){
+        <p class="text-gray-700">{{ u.key }} : {{u.value}}</p>
+        }
+        }@else{
+        <p class="text-gray-700">No user data available.</p>
+        }
+    </section>
+
+    <!-- 16. Custom Pipe - Truncate -->
+    <section class="rounded-lg bg-green-50 p-4">
+        <h3 class="mb-2 font-semibold text-green-700">16. Custom Pipe - Truncate </h3>
+        <p class="text-gray-700">{{ description() | truncate:50 }}</p>
+    </section>
+
+    <!-- 17. Custpom Pipe - Role -->
+    <section class="rounded-lg bg-blue-50 p-4">
+        <h3 class="mb-2 font-semibold text-blue-700">17. Custpom Pipe - Role </h3>
+        @for(emp of employees; track emp.id){
+        <div>
+            <p class="text-gray-700">Name : {{emp.name}}</p>
+            <p class="text-blue-700">Role : {{emp.role | role}}</p><br>
+        </div>
+        }
+    </section>
+</div>

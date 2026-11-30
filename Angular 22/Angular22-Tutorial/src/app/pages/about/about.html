@@ -1,0 +1,111 @@
+<!-- <p>about works!</p> -->
+<div class="border-2 border-dashed border-gray-500 m-4">
+    <div class="h-100 flex flex-col items-center justify-center text-center font-mono">
+        <h2 class="text-3xl text-red-500 mb-5">
+            ℹ️ About Component
+        </h2>
+
+        <!-- <p class="text-2xl mb-10">
+            Welcome to the About page!
+        </p> -->
+
+        <div class="text-center">
+            <b>Attribute Directives</b>
+            <div [ngClass]="isActive? 'active':'inactive'">
+                User status
+            </div>
+            <p [ngStyle]="{color:textColor}">
+                Welcome to Angular 22
+            </p>
+
+            <b>Structural Directives</b>
+            <hr class="m-5">
+
+            <!-- <p *ngIf="isLoggedIn; else loginTemplate">
+                Welcome back!
+            </p> 
+            <ng-template #loginTemplate>
+                <p>Please login.</p>
+            </ng-template>
+            -->
+
+            <!-- @if(isLoggedIn){
+            <p>
+                Welcome back!
+            </p> -->
+            @if(role === 'admin'){
+            <p>
+                Welcome Admin!
+            </p>
+            }@else if(role === 'user'){
+            <p>
+                Welcome User!
+            </p>
+            }
+            @else{
+            <p>
+                Please login.
+            </p>
+            }
+
+            <!-- <ul>
+                <li *ngFor="let user of users">
+                    {{user}}
+                </li>
+            </ul> -->
+
+            <!-- <p *ngIf="users.length === 0">
+                No users found.
+            </p> -->
+
+            <ul>
+                @for (user of users; track user) {
+                <li>
+                    {{user}}
+                </li>
+                }@empty{
+                <p>
+                    No users found.
+                </p>
+                }
+            </ul>
+
+            <!-- <div [ngSwitch]="status">
+                <p *ngSwitchCase="'active'">
+                    User is Active.
+                </p>
+                <p *ngSwitchCase="'inactive'">
+                    User is Inactive.
+                </p>
+                <p *ngSwitchDefault>
+                    Unknown Status.
+                </p>
+
+                <b>Custom Directives</b>
+                <p appTextStyle>
+                    Example of Custom Directive.
+                </p>
+            </div> -->
+
+            <div>
+                @switch (status) {
+                    @case('active'){
+                        <p>
+                            User is Active.
+                        </p>
+                    }
+                    @case('inactive'){
+                        <p>
+                            User is Inactive.
+                        </p>
+                    }
+                    @default{
+                        <p>
+                            Unknown Status.
+                        </p>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

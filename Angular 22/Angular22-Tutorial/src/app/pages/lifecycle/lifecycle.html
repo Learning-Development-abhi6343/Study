@@ -1,0 +1,13 @@
+<!-- <p>lifecycle works!</p> -->
+<div class="max-w-md mx-auto mt-10 bg-white rounded-xl shadow-lg text-center">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">
+        Counter: {{counter()}}
+    </h2>
+    <button class="px-5 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 t"
+        (click)="counter.update(c => c + 1)">Increase +</button>
+
+    <div class="mt-6 space-y-4">
+        <app-eager/>
+        <app-onpush [count]="counter()"/>
+    </div>
+</div>

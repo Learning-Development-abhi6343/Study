@@ -1,0 +1,90 @@
+<div class="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-gray-100">
+
+    <div class="mb-4 flex items-center gap-3">
+
+        <div class="rounded-lg bg-purple-100 p-3">
+            👶
+        </div>
+
+        <div>
+            <h2 class="text-xl font-bold text-gray-800">
+                Child Component
+            </h2>
+
+            <p class="text-sm text-purple-600">
+                Receiving data
+            </p>
+        </div>
+
+    </div>
+
+    <div class="space-y-3">
+
+        <div class="rounded-xl bg-purple-50 p-4">
+            <p class="text-sm text-purple-500">
+                Username received
+            </p>
+
+            <p class="mt-1 text-xl font-bold text-purple-700">
+                {{userName()}}
+            </p>
+        </div>
+
+        <div class="rounded-xl bg-pink-50 p-4">
+            <p class="text-sm text-pink-500">
+                Quantity received
+            </p>
+
+            <p class="mt-1 text-xl font-bold text-pink-700">
+                {{quantityValue()}}
+            </p>
+        </div>
+
+        <button (click)="increaseQuantity()"
+            class="rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-700">
+            + Increase Quantity
+        </button>
+
+        <div class="mt-4 rounded-xl bg-purple-50 p-5">
+            <div class="mt-4 flex gap-3">
+                <button (click)="increase()"
+                    class="rounded-lg bg-red-500 px-5 py-3 font-bold text-white hover:bg-red-700">
+                    +
+                </button>
+                <button (click)="decrease()"
+                    class="rounded-lg bg-green-500 px-5 py-3 font-bold text-white hover:bg-green-700">
+                    -
+                </button>
+            </div>
+        </div>
+
+        <p class="mt-4">
+            Example of viewChild() : <b class="text-pink-700">{{message()}}</b>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- <p>child works!</p> -->
+
+<!-- <h2 class="mb-4 text-xl font-semibold">
+    Child Component
+</h2>
+<p class="mb-2">
+    Username: <strong>{{username()}}</strong>
+</p>
+<p class="mb-2">
+    Quantity: <strong>{{quantity()}}</strong>
+</p>
+<div class="flex gap-2">
+    <button class="rounded bg-green-500 px-3 py-2 text-white" (click)="onSave()">
+        Save
+    </button>
+    <button class="rounded bg-orange-500 px-3 py-2 text-white" (click)="selectUser()">
+        Selected User
+    </button>
+    <button class="rounded bg-blue-500 px-3 py-2 text-white" (click)="increase()">
+        Increase
+    </button>
+</div> -->

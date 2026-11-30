@@ -1,0 +1,48 @@
+<!-- <p>product-details works!</p> -->
+
+<div class="border-2 border-dashed border-gray-500 m-4">
+    <div class="min-h-screen p-4 flex flex-col items-center justify-center text-center font-mono">
+        
+        <div class="max-w-3xl mx-auto">
+
+            @if (product(); as item) {
+
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+
+                <div class="text-8xl text-center bg-gray-100 rounded-xl py-12">
+                    {{ item.icon }}
+                </div>
+
+                <h2 class="text-3xl font-bold text-gray-800 mt-8">
+                    {{ item.name }}
+                </h2>
+
+                <p class="text-gray-500 mt-3">
+                    {{ item.description }}
+                </p>
+
+                <p class="text-3xl font-bold text-green-600 mt-5">
+                    {{ item.price | currency:'INR' }}
+                </p>
+
+                <a routerLink="/pages/products"
+                    class="inline-block mt-8 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                    ← Back to Products
+                </a>
+
+            </div>
+
+            } @else {
+
+            <div class="text-center p-10 bg-white rounded-xl">
+                <h2 class="text-2xl font-bold text-red-600">
+                    Product Not Found
+                </h2>
+            </div>
+
+            }
+
+        </div>
+
+    </div>
+</div>
