@@ -1,4 +1,6 @@
-﻿namespace NonPrimaryKeyTable
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace NonPrimaryKeyTable
 {
     internal class Program
     {

@@ -1,4 +1,6 @@
-﻿internal class Student
+﻿using DisconnectedEntityGraph.Entities;
+
+internal class Student
 {
     public int StudentId { get; set; }
     public string FirstName { get; set; }

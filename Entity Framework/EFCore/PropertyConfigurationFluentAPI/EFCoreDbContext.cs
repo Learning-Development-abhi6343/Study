@@ -35,13 +35,13 @@ namespace PropertyConfigurationFluentAPI
             // Configuring Concurrency Tokens
             modelBuilder.Entity<Order>().Property(o => o.RowVersion).IsRowVersion();
             // Alternative Concurrency Tokens
-            modelBuilder.Entity<Order>().Property(o => o.LastModified).IsConcurrencyToken();
+            // modelBuilder.Entity<Order>().Property(o => o.LastModified).IsConcurrencyToken();
             // Configuring Shadow Properties
             modelBuilder.Entity<Product>().Property<DateTime>("CreatedDate").HasDefaultValueSql("GETDATE()");
             // Configuring Value Generation (Identity)
             modelBuilder.Entity<Customer>().Property(c => c.Id).ValueGeneratedOnAdd();
             // Ignoring Properties
-            modelBuilder.Entity<Product>().Ignore(p => p.FullDescription);
+            // modelBuilder.Entity<Product>().Ignore(p => p.FullDescription);
         }
         // Define DbSets
         public DbSet<Customer> Customers { get; set; }
