@@ -50,6 +50,9 @@ namespace ContactsManager.Core.DTO
         [Compare("Password", ErrorMessage = "Password and Confirm Password do not match.")]
         public string ConfirmPassword { get; set; }
 
+        /// <summary>
+        /// Gets or sets the type of user being registered. This property is required and defaults to UserTypeOptions.User.
+        /// </summary>
         public UserTypeOptions UserType { get; set; } = UserTypeOptions.User;
     }
 }

@@ -35,12 +35,10 @@ namespace ContactsManager.UI.Controllers
         /// </summary>
         /// <param name="userManager">The user manager used for managing user accounts and authentication.</param>
         /// <param name="signInManager">The sign-in manager used for handling user sign-in and authentication.</param>
-        /// <param name="roleManager"></param>
+        /// <param name="roleManager">The role manager used for managing user roles.</param>
         public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, RoleManager<ApplicationRole> roleManager)
         {
-            this._userManager = userManager;
-            this._signInManager = signInManager;
-            this._roleManager = roleManager;
+            (this._userManager, this._signInManager, this._roleManager) = (userManager, signInManager, roleManager);
         }
 
         /// <summary>
@@ -119,7 +117,6 @@ namespace ContactsManager.UI.Controllers
                 // Sign in
                 await this._signInManager.SignInAsync(user, isPersistent: false);
 
-                // TO DO: Store user registration details into Identity database using ApplicationDbContext
                 return this.RedirectToAction(nameof(PersonsController.Index), "Persons");
             }
             else
@@ -160,7 +157,7 @@ namespace ContactsManager.UI.Controllers
                 return this.View(loginDTO);
             }
 
-            var result = await this._signInManager.PasswordSignInAsync(loginDTO.Email ?? string.Empty, loginDTO.Password ?? string.Empty, isPersistent: false, lockoutOnFailure: false);
+            var result = await this._signInManager.PasswordSignInAsync(loginDTO.Email!, loginDTO.Password!, isPersistent: false, lockoutOnFailure: false);
 
             if (result.Succeeded)
             {

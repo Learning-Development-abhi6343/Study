@@ -57,7 +57,7 @@ namespace ContactsManager.UI.StartupExtensions
             {
                 policy.RequireAssertion(context =>
                 {
-                    return !context.User.Identity.IsAuthenticated;
+                    return !context.User.Identity?.IsAuthenticated ?? true;
                 });
             });
 
