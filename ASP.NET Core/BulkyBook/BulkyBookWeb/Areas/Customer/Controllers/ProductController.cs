@@ -1,5 +1,6 @@
 ﻿using BulkyBook.Business.IServices;
 using BulkyBook.Models;
+using BulkyBook.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Globalization;
@@ -11,10 +12,12 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
     {
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
-        public ProductController(IProductService productService, ICategoryService categoryService)
+        private readonly IWebHostEnvironment _webHostEnvironment;
+        public ProductController(IProductService productService, ICategoryService categoryService, IWebHostEnvironment webHostEnvironment)
         {
             this._productService = productService;
             this._categoryService = categoryService;
+            this._webHostEnvironment = webHostEnvironment;
         }
 
         public async Task<IActionResult> Index()
@@ -25,64 +28,86 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             return this.View();
         }
 
-        public async Task<IActionResult> Upsert()
+        public async Task<IActionResult> Upsert(int? id)
         {
-            IEnumerable<SelectListItem> categoryList = (await this._categoryService.GetAllCategoriesAsync()).Select(c => new SelectListItem
-            {
-                Text = c.Name,
-                Value = c.Id.ToString(CultureInfo.InvariantCulture),
-            });
+            var categories = await this._categoryService.GetAllCategoriesAsync();
 
-            // this.ViewData["categories"] = categoryList;
-            this.ViewBag.categories = categoryList;
-            return this.View();
+            var productVM = new ProductVM()
+            {
+                CategoryList = categories.Select(c => new SelectListItem
+                {
+                    Text = c.Name,
+                    Value = c.Id.ToString(CultureInfo.InvariantCulture),
+                }),
+                Product = new(),
+            };
+
+            if (id is null || id == 0)
+            {
+                // Create product
+                return this.View(productVM);
+            }
+            else
+            {
+                productVM.Product = (await this._productService.GetProductByIdAsync(id.Value))!;
+                return this.View(productVM);
+            }
         }
 
         [HttpPost]
         [ActionName("Upsert")]
-        public async Task<IActionResult> UpsertPOST(Product Product)
+        public async Task<IActionResult> UpsertPOST(ProductVM productVM, IFormFile? file)
         {
             if (this.ModelState.IsValid)
             {
-                await this._productService.CreateProductAsync(Product);
+                var wwwRootPath = this._webHostEnvironment.WebRootPath;
+
+                if (file is not null)
+                {
+                    var fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+                    var productPath = Path.Combine("images", "products");
+                    var finalPath = Path.Combine(wwwRootPath, productPath);
+
+                    if (!Directory.Exists(finalPath))
+                    {
+                        Directory.CreateDirectory(finalPath);
+                    }
+
+                    // Save the new image
+                    await using var fileStream = new FileStream(Path.Combine(finalPath, fileName), FileMode.Create);
+                    await file.CopyToAsync(fileStream);
+
+                    productVM.Product.ImageUrl = Path.Combine(@"\", productPath, fileName).Replace("\\", "/");
+                }
+
+                if (productVM.Product.Id == 0)
+                {
+                    await this._productService.CreateProductAsync(productVM.Product);
+                }
+                else
+                {
+                    await this._productService.UpdateProductAsync(productVM.Product);
+                }
+
                 this.TempData["success"] = "Product created successfully.";
                 return this.RedirectToAction(nameof(this.Index));
             }
-
-            return this.View(Product);
-        }
-
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id is null || id == 0)
+            else
             {
-                return this.NotFound();
-            }
+                var categories = await this._categoryService.GetAllCategoriesAsync();
 
-            var Product = await this._productService.GetProductByIdAsync(id.Value);
-            if (Product is null)
-            {
-                return this.NotFound();
-            }
+                productVM = new ProductVM()
+                {
+                    CategoryList = categories.Select(c => new SelectListItem
+                    {
+                        Text = c.Name,
+                        Value = c.Id.ToString(CultureInfo.InvariantCulture),
+                    }),
+                };
 
-            return this.View(Product);
+                return this.View();
+            }
         }
-
-        [HttpPost]
-        [ActionName("Delete")]
-        public async Task<IActionResult> DeletePOST(int id)
-        {
-            var Product = await this._productService.GetProductByIdAsync(id);
-            if (Product is null)
-            {
-                return this.NotFound();
-            }
-
-            await this._productService.DeleteProductAsync(id);
-            this.TempData["success"] = "Product deleted successfully.";
-            return this.RedirectToAction(nameof(this.Index));
-        }
-
 
         #region API CALLS
 
@@ -90,6 +115,33 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
         {
             var products = await this._productService.GetAllProductsAsync(includecategory: true);
             return this.Json(new { data = products });
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id is null || id == 0)
+            {
+                return this.Json(new { success = false, message = "Invalid product ID." });
+            }
+
+            var productToBeDeleted = await this._productService.GetProductByIdAsync(id.Value);
+            if (productToBeDeleted is null)
+            {
+                return this.Json(new { success = false, message = "Product not found." });
+            }
+
+            // Delete product image if that exists
+            if (!string.IsNullOrEmpty(productToBeDeleted.ImageUrl))
+            {
+                var imagePath = Path.Combine(this._webHostEnvironment.WebRootPath, productToBeDeleted.ImageUrl.TrimStart('\\', '/'));
+                if (System.IO.File.Exists(imagePath))
+                {
+                    System.IO.File.Delete(imagePath);
+                }
+            }
+            await this._productService.DeleteProductAsync(id.Value);
+            return Json(new { success = true, message = "Product deleted successfully." });
         }
         #endregion
     }
