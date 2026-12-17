@@ -36,9 +36,14 @@ namespace BulkyBook.Business.Services
             return await query.ToListAsync();
         }
 
-        public async Task<Product?> GetProductByIdAsync(int id)
+        public async Task<Product?> GetProductByIdAsync(int id, bool includecategory = false)
         {
-            return await this._db.Products.FirstOrDefaultAsync(c => c.Id == id);
+            var query = this._db.Products.AsQueryable();
+            if (includecategory)
+            {
+                query = query.Include(p => p.Category);
+            }
+            return await query.FirstOrDefaultAsync(c => c.Id == id);
         }
 
         public async Task UpdateProductAsync(Product Product)

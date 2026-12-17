@@ -1,13 +1,16 @@
 ﻿using BulkyBook.Business.IServices;
 using BulkyBook.Models;
 using BulkyBook.Models.ViewModels;
+using BulkyBook.Utility;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Globalization;
 
-namespace BulkyBookWeb.Areas.Customer.Controllers
+namespace BulkyBookWeb.Areas.Admin.Controllers
 {
-    [Area("Customer")]
+    [Area("Admin")]
+    [Authorize(Roles = SD.RoleAdmin)]
     public class ProductController : Controller
     {
         private readonly IProductService _productService;
@@ -15,11 +18,10 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
         private readonly IWebHostEnvironment _webHostEnvironment;
         public ProductController(IProductService productService, ICategoryService categoryService, IWebHostEnvironment webHostEnvironment)
         {
-            this._productService = productService;
-            this._categoryService = categoryService;
-            this._webHostEnvironment = webHostEnvironment;
+            (this._productService, this._categoryService, this._webHostEnvironment) = (productService, categoryService, webHostEnvironment);
         }
 
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             //var products = await this._productService.GetAllProductsAsync();
@@ -28,6 +30,8 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             return this.View();
         }
 
+        // [Authorize]
+        // [Authorize(Roles = SD.RoleAdmin)]
         public async Task<IActionResult> Upsert(int? id)
         {
             var categories = await this._categoryService.GetAllCategoriesAsync();
@@ -54,6 +58,8 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             }
         }
 
+        // [Authorize]
+        // [Authorize(Roles = SD.RoleAdmin)]
         [HttpPost]
         [ActionName("Upsert")]
         public async Task<IActionResult> UpsertPOST(ProductVM productVM, IFormFile? file)
@@ -83,13 +89,14 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
                 if (productVM.Product.Id == 0)
                 {
                     await this._productService.CreateProductAsync(productVM.Product);
+                    this.TempData["success"] = "Product created successfully.";
                 }
                 else
                 {
                     await this._productService.UpdateProductAsync(productVM.Product);
+                    this.TempData["success"] = "Product updated successfully.";
                 }
 
-                this.TempData["success"] = "Product created successfully.";
                 return this.RedirectToAction(nameof(this.Index));
             }
             else
@@ -110,7 +117,7 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
         }
 
         #region API CALLS
-
+        [AllowAnonymous]
         public async Task<IActionResult> GetAll()
         {
             var products = await this._productService.GetAllProductsAsync(includecategory: true);

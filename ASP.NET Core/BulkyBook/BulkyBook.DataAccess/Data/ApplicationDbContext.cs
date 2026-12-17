@@ -1,25 +1,27 @@
 ﻿using BulkyBook.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace BulkyBook.DataAccess.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder builder)
         {
-            base.OnModelCreating(modelBuilder);
+            base.OnModelCreating(builder);
 
-            modelBuilder.Entity<Category>().HasData(
+            builder.Entity<Category>().HasData(
                 new() { Id = 1, Name = "Action", DisplayOrder = 1 },
                 new() { Id = 2, Name = "SciFi", DisplayOrder = 2 },
                 new() { Id = 3, Name = "History", DisplayOrder = 3 }
             );
 
-            modelBuilder.Entity<Product>().HasData(
+            builder.Entity<Product>().HasData(
                 new Product
                 {
                     Id = 1,
@@ -129,5 +131,6 @@ namespace BulkyBook.DataAccess.Data
 
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
+        public DbSet<ApplicationUser> ApplicationUsers { get; set; }
     }
 }

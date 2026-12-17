@@ -4,7 +4,7 @@ namespace BulkyBook.Business.IServices
 {
     public interface IProductService
     {
-        Task<Product?> GetProductByIdAsync(int id);
+        Task<Product?> GetProductByIdAsync(int id, bool includecategory = false);
 
         Task<IEnumerable<Product>> GetAllProductsAsync(bool includecategory = false);
 
