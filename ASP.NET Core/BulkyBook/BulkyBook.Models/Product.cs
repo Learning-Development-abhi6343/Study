@@ -43,7 +43,7 @@ namespace BulkyBook.Models
         [Display(Name = "Product Image")]
         public string? ImageUrl { get; set; }
 
-        [Display(Name="Category")]
+        [Display(Name = "Category")]
         public int CategoryId { get; set; }
 
         [ValidateNever]

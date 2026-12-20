@@ -38,6 +38,6 @@ namespace BulkyBook.Models.ViewModels
         public string? Role { get; set; }
 
         [ValidateNever]
-        public IEnumerable<SelectListItem> RoleList { get; set; }
+        public required IEnumerable<SelectListItem> RoleList { get; set; }
     }
 }

@@ -147,6 +147,7 @@ namespace BulkyBookWeb.Areas.Admin.Controllers
                     System.IO.File.Delete(imagePath);
                 }
             }
+
             await this._productService.DeleteProductAsync(id.Value);
             return Json(new { success = true, message = "Product deleted successfully." });
         }
