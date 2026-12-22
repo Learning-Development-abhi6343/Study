@@ -1,4 +1,5 @@
-﻿using BulkyBook.Models;
+﻿using BulkyBook.Business.IServices;
+using BulkyBook.Models;
 using BulkyBook.Models.ViewModels;
 using BulkyBook.Utility;
 using BulkyBookWeb.Areas.Customer.Controllers;
@@ -13,10 +14,11 @@ namespace BulkyBookWeb.Areas.Identity.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IShoppingCartService _shoppingCartService;
 
-        public AccountController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, SignInManager<ApplicationUser> signInManager)
+        public AccountController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, SignInManager<ApplicationUser> signInManager, IShoppingCartService shoppingCartService)
         {
-            (this._userManager, this._roleManager, this._signInManager) = (userManager, roleManager, signInManager);
+            (this._userManager, this._roleManager, this._signInManager, this._shoppingCartService) = (userManager, roleManager, signInManager, shoppingCartService);
         }
 
         public IActionResult Login(string? returnUrl = null)
@@ -33,10 +35,22 @@ namespace BulkyBookWeb.Areas.Identity.Controllers
                 var result = await this._signInManager.PasswordSignInAsync(loginVM.Email, loginVM.Password, loginVM.RememberMe, lockoutOnFailure: false);
                 if (result.Succeeded)
                 {
+                    //var user = await this._userManager.FindByEmailAsync(loginVM.Email);
+                    //if(user is not null)
+                    //{
+                    //    var count = await this._shoppingCartService.GetCartCountAsync(user.Id);
+                    //    HttpContext.Session.SetInt32(SD.SessionCart, count);
+                    //}
+
                     if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     {
                         return this.Redirect(returnUrl);
                     }
+                    if (User.IsInRole(SD.RoleAdmin) || User.IsInRole(SD.RoleEmployee))
+                    {
+                        return this.RedirectToAction(nameof(HomeController.Index), "Dashboard", new { area = "Admin" });
+                    }
+
                     return this.RedirectToAction(nameof(HomeController.Index), "Home", new { area = "Customer" });
                 }
                 else
@@ -99,6 +113,7 @@ namespace BulkyBookWeb.Areas.Identity.Controllers
                     }
 
                     await this._signInManager.SignInAsync(user, isPersistent: false);
+                    // this.HttpContext.Session.SetInt32(SD.SessionCart, 0);
                     if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                     {
                         return this.Redirect(returnUrl);
@@ -126,6 +141,7 @@ namespace BulkyBookWeb.Areas.Identity.Controllers
         public async Task<IActionResult> Logout()
         {
             await this._signInManager.SignOutAsync();
+            this.HttpContext.Session.SetInt32(SD.SessionCart, 0);
             return this.RedirectToAction(nameof(HomeController.Index), "Home", new { area = "Customer" });
         }
     }

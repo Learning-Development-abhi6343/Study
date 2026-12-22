@@ -90,5 +90,21 @@ namespace BulkyBook.Business.Services
 
             await this._db.SaveChangesAsync();
         }
+
+        public async Task UpdateStripePaymentAsync(int orderId, string sessionId, string paymentIntentId)
+        {
+            var order = await this._db.OrderHeaders.FindAsync(orderId) ?? throw new KeyNotFoundException($"Order {orderId} not found");
+
+            if (!string.IsNullOrEmpty(sessionId))
+            {
+                order.SessionId = sessionId;
+            }
+            if (!string.IsNullOrEmpty(paymentIntentId))
+            {
+                order.PaymentIntentId = paymentIntentId;
+            }
+
+            await this._db.SaveChangesAsync();
+        }
     }
 }

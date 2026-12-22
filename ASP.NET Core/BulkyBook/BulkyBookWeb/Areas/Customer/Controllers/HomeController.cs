@@ -1,5 +1,6 @@
 using BulkyBook.Business.IServices;
 using BulkyBook.Models;
+using BulkyBook.Utility;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -57,6 +58,10 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             shoppingCart.ApplicationUserId = userId;
 
             await this._shoppingCartService.AddToCartAsync(shoppingCart);
+
+            var count = await this._shoppingCartService.GetCartCountAsync(userId);
+            HttpContext.Session.SetInt32(SD.SessionCart, count);
+
             TempData["success"] = "Items added to cart";
             // return this.RedirectToAction(nameof(Details), new { productId = shoppingCart.ProductId });
             return this.RedirectToAction(nameof(Index));

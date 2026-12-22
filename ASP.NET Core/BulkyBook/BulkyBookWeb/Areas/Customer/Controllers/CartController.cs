@@ -3,6 +3,9 @@ using BulkyBook.Models;
 using BulkyBook.Models.ViewModels;
 using BulkyBook.Utility;
 using Microsoft.AspNetCore.Mvc;
+using Stripe;
+using Stripe.Checkout;
+using System.Globalization;
 using System.Security.Claims;
 
 namespace BulkyBookWeb.Areas.Customer.Controllers
@@ -10,13 +13,14 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
     [Area("Customer")]
     public class CartController : Controller
     {
-        private readonly IProductService _productService;
         private readonly IShoppingCartService _shoppingCartService;
         private readonly IApplicationUserService _applicationUserService;
         private readonly IOrderService _orderService;
-        public CartController(IProductService productService, IShoppingCartService shoppingCartService, IApplicationUserService applicationUserService, IOrderService orderService)
+        private readonly IEmailService _emailService;
+        private readonly IConfiguration _configuration;
+        public CartController(IShoppingCartService shoppingCartService, IApplicationUserService applicationUserService, IOrderService orderService, IEmailService emailService, IConfiguration configuration)
         {
-            (this._productService, this._shoppingCartService, this._applicationUserService, this._orderService) = (productService, shoppingCartService, applicationUserService, orderService);
+            (this._shoppingCartService, this._applicationUserService, this._orderService, this._emailService, this._configuration) = (shoppingCartService, applicationUserService, orderService, emailService, configuration);
         }
 
         public async Task<IActionResult> Index()
@@ -79,7 +83,7 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
                 shoppingCartVM.OrderHeader.OrderTotal += cart.Price * cart.Count;
             }
 
-            shoppingCartVM.OrderHeader.OrderStatus = SD.StatusApproved;
+            shoppingCartVM.OrderHeader.OrderStatus = SD.StatusPending;
             shoppingCartVM.OrderHeader.OrderDetails = [.. shoppingCartVM.ShoppingCartList.Select(cart => new OrderDetails()
             {
                 ProductId = cart.ProductId,
@@ -90,11 +94,100 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             // Create Order
             await this._orderService.CreateOrderAsync(shoppingCartVM.OrderHeader);
 
-            return this.RedirectToAction(nameof(OrderConfirmation), new { id = shoppingCartVM.OrderHeader.Id });
+            try
+            {
+                var domain = Request.Scheme + "://" + Request.Host.Value + "/";
+                var options = new SessionCreateOptions
+                {
+                    SuccessUrl = domain + $"Customer/cart/OrderConfirmation?id={shoppingCartVM.OrderHeader.Id}",
+                    CancelUrl = domain + "Customer/cart/Index",
+                    LineItems = [],
+                    Mode = "payment",
+                    Metadata = new Dictionary<string, string>()
+                    {
+                        { "OrderId", shoppingCartVM.OrderHeader.Id.ToString(CultureInfo.CurrentCulture) },
+                    }
+                };
+
+                foreach (var item in shoppingCartVM.ShoppingCartList)
+                {
+                    var sessionLineItem = new SessionLineItemOptions
+                    {
+                        PriceData = new SessionLineItemPriceDataOptions
+                        {
+                            UnitAmount = (long)(item.Price * 100),
+                            Currency = "usd",
+                            ProductData = new SessionLineItemPriceDataProductDataOptions
+                            {
+                                Name = item.Product.Title,
+                            },
+                        },
+                        Quantity = item.Count,
+                    };
+                    options.LineItems.Add(sessionLineItem);
+                }
+
+                var stripeSecretKey = this._configuration.GetSection("Stripe:SecretKey").Value;
+                var client = new StripeClient(stripeSecretKey);
+                var service = client.V1.Checkout.Sessions;
+                var session = service.Create(options);
+
+                await this._orderService.UpdateStripePaymentAsync(shoppingCartVM.OrderHeader.Id, session.Id, session.PaymentIntentId);
+                this.Response.Headers.Append("Location", session.Url);
+                return new StatusCodeResult(303);
+            }
+            catch
+            {
+                this.TempData["error"] = "Payment processing failed. Please try again.";
+                return this.RedirectToAction(nameof(Index));
+            }
         }
 
         public async Task<IActionResult> OrderConfirmation(int id)
         {
+            var orderHeader = await this._orderService.GetOrderByIdAsync(id, includeUser: true);
+
+            if (orderHeader is null)
+            {
+                return this.NotFound();
+            }
+
+            var claimsIdentity = (ClaimsIdentity?)User.Identity;
+            var userId = claimsIdentity?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+            {
+                return this.Unauthorized();
+            }
+            if (orderHeader.ApplicationUserId != userId)
+            {
+                return RedirectToAction("AccessDenied", "Account", new { area = "Identity" });
+            }
+
+            try
+            {
+                var stripeSecretKey = this._configuration.GetSection("Stripe:SecretKey").Value;
+                var client = new StripeClient(stripeSecretKey);
+                var service = client.V1.Checkout.Sessions;
+                var session = service.Get(orderHeader.SessionId);
+                if (session.PaymentStatus.Equals("paid", StringComparison.OrdinalIgnoreCase))
+                {
+                    await this._orderService.UpdateStripePaymentAsync(id, session.Id, session.PaymentIntentId);
+                    await this._orderService.UpdateOrderStatusAsync(id, SD.StatusApproved);
+                    this.TempData["success"] = "Payment completed successfully! Your order has been confirmed.";
+                }
+                else
+                {
+                    this.TempData["warning"] = "Payment status is pending. Please contact support if you completed the payment.";
+                }
+            }
+            catch
+            {
+                this.TempData["error"] = "Unable to verify payment status. Please contact support with your order number.";
+            }
+
+            var user = await this._applicationUserService.GetUserByIdAsync(userId);
+            await this._emailService.SendOrderConfirmationEmailAsync(user!.Email!, orderHeader.Id, (decimal)orderHeader.OrderTotal);
+
             return this.View(id);
         }
 
@@ -111,6 +204,7 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
                 {
                     cart.Count++;
                     await this._shoppingCartService.UpdateCartAsync(cart);
+                    await this.UpdateCartSessionAsync();
                 }
             }
             return RedirectToAction(nameof(Index));
@@ -123,6 +217,7 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             {
                 cart.Count--;
                 await this._shoppingCartService.UpdateCartAsync(cart);
+                await this.UpdateCartSessionAsync();
             }
             return RedirectToAction(nameof(Index));
         }
@@ -134,6 +229,7 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             {
                 cart.Count = 0;
                 await this._shoppingCartService.UpdateCartAsync(cart);
+                await this.UpdateCartSessionAsync();
             }
             return RedirectToAction(nameof(Index));
         }
@@ -163,8 +259,20 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
                 }
             }
             await this._shoppingCartService.UpdateCartAsync(cart);
+            await this.UpdateCartSessionAsync();
 
             return this.Ok(new { sucess = true });
+        }
+
+        private async Task UpdateCartSessionAsync()
+        {
+            var claimsIdentity = (ClaimsIdentity?)User.Identity;
+            var userId = claimsIdentity?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId is not null)
+            {
+                var count = await this._shoppingCartService.GetCartCountAsync(userId);
+                this.HttpContext.Session.SetInt32(SD.SessionCart, count);
+            }
         }
     }
 }
