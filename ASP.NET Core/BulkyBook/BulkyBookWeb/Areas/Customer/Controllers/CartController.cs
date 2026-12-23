@@ -98,6 +98,9 @@ namespace BulkyBookWeb.Areas.Customer.Controllers
             {
                 var domain = Request.Scheme + "://" + Request.Host.Value + "/";
                 var sessionUrl = await this._orderService.CreateStripeCheckoutSessionAsync(shoppingCartVM.OrderHeader, shoppingCartVM.ShoppingCartList, domain);
+
+                await this._shoppingCartService.ClearCartAsync(userId);
+                this.HttpContext.Session.SetInt32(SD.SessionCart, 0);
                 this.Response.Headers.Append("Location", sessionUrl);
                 return new StatusCodeResult(303);
             }

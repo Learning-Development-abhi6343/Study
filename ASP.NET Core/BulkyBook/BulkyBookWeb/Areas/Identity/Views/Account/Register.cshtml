@@ -1,114 +1,117 @@
 ﻿@model RegisterVM
 
 <div class="container">
-    <div class="row justify-content-center mt-5 mb-5">
-        <div class="col-md-8 col-lg-7">
-            <div class="card shadow-sm border overflow-hidden">
-                <div class="card-header text-white py-3 px-4 text-center" style="background: linear-gradient(to right, #065f46, #282828, #191414);">
-                    <i class="bi bi-person-plus-fill display-4"></i>
-                    <h4 class="fw-bold mt-2 mb-1">Create Account</h4>
-                    <p class="mb-0 small" style="color: #1DB954;">Join us today</p>
-                </div>
+	<div class="row justify-content-center mt-5 mb-5">
+		<div class="col-md-8 col-lg-7">
+			<div class="card shadow-sm border overflow-hidden">
+				<div class="card-header text-white py-3 px-4 text-center" style="background: linear-gradient(to right, #065f46, #282828, #191414);">
+					<i class="bi bi-person-plus-fill display-4"></i>
+					<h4 class="fw-bold mt-2 mb-1">Create Account</h4>
+					<p class="mb-0 small" style="color: #1DB954;">Join us today</p>
+				</div>
 
-                <div class="card-body p-5">
-                    <form method="post" asp-controller="Account" asp-action="Register" asp-route-ReturnUrl="@ViewData["ReturnUrl"]">
-                        <!-- TODO: Add validation summary for ModelOnly errors with class "text-danger mb-3" -->
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for Name property -->
-                                <label asp-for="Name">Name</label>
-                                <input type="text" class="form-control" placeholder="John Doe" asp-for="Name" />
-                                <span asp-validation-for="Name" class="text-danger"></span>
-                            </div>
+				<div class="card-body p-5">
+					<form method="post" asp-controller="Account" asp-action="Register" asp-route-ReturnUrl="@ViewData["ReturnUrl"]">
+						<!-- TODO: Add validation summary for ModelOnly errors with class "text-danger mb-3" -->
+						<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<!-- TODO: Add label, input and validation tag helper for Name property -->
+								<label asp-for="Name">Name</label>
+								<input type="text" class="form-control" placeholder="John Doe" asp-for="Name" />
+								<span asp-validation-for="Name" class="text-danger"></span>
+							</div>
 
-                            <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for Email property -->
-                                <label asp-for="Email">Email</label>
-                                <input type="email" class="form-control" placeholder="name@example.com" asp-for="Email" />
-                                <span asp-validation-for="Email" class="text-danger"></span>
-                            </div>
-                        </div>
+							<div class="col-md-6 mb-3">
+								<!-- TODO: Add label, input and validation tag helper for Email property -->
+								<label asp-for="Email">Email</label>
+								<input type="email" class="form-control" placeholder="name@example.com" asp-for="Email" />
+								<span asp-validation-for="Email" class="text-danger"></span>
+							</div>
+						</div>
 
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for Password property -->
-                                <label asp-for="Password">Password</label>
-                                <input type="password" class="form-control" placeholder="••••••••" asp-for="Password" />
-                                <span asp-validation-for="Password" class="text-danger"></span>
-                            </div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<!-- TODO: Add label, input and validation tag helper for Password property -->
+								<label asp-for="Password">Password</label>
+								<input type="password" class="form-control" placeholder="••••••••" asp-for="Password" />
+								<span asp-validation-for="Password" class="text-danger"></span>
+							</div>
 
-                            <div class="col-md-6 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for ConfirmPassword property -->
-                                <label asp-for="ConfirmPassword">Confirm Password</label>
-                                <input type="password" class="form-control" placeholder="••••••••" asp-for="ConfirmPassword" />
-                                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-                            </div>
-                        </div>
+							<div class="col-md-6 mb-3">
+								<!-- TODO: Add label, input and validation tag helper for ConfirmPassword property -->
+								<label asp-for="ConfirmPassword">Confirm Password</label>
+								<input type="password" class="form-control" placeholder="••••••••" asp-for="ConfirmPassword" />
+								<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+							</div>
+						</div>
 
-                        <div class="mb-3">
-                            <!-- TODO: Add label, input and validation tag helper for PhoneNumber property -->
-                            <label asp-for="PhoneNumber">Phone Number</label>
-                            <input type="text" class="form-control" placeholder="(123) 456-7890" asp-for="PhoneNumber" />
-                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-                        </div>
+						<div class="mb-3">
+							<!-- TODO: Add label, input and validation tag helper for PhoneNumber property -->
+							<label asp-for="PhoneNumber">Phone Number</label>
+							<input type="text" class="form-control" placeholder="(123) 456-7890" asp-for="PhoneNumber" />
+							<span asp-validation-for="PhoneNumber" class="text-danger"></span>
+						</div>
 
-                        <div class="mb-3">
-                            <!-- TODO: Add label, input and validation tag helper for StreetAddress property -->
-                            <label asp-for="StreetAddress">Street Address</label>
-                            <input type="text" class="form-control" placeholder="123 Main St" asp-for="StreetAddress" />
-                            <span asp-validation-for="StreetAddress" class="text-danger"></span>
-                        </div>
+						<div class="mb-3">
+							<!-- TODO: Add label, input and validation tag helper for StreetAddress property -->
+							<label asp-for="StreetAddress">Street Address</label>
+							<input type="text" class="form-control" placeholder="123 Main St" asp-for="StreetAddress" />
+							<span asp-validation-for="StreetAddress" class="text-danger"></span>
+						</div>
 
-                        <div class="row">
-                            <div class="col-md-5 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for City property -->
-                                <label asp-for="City">City</label>
-                                <input type="text" class="form-control" placeholder="New York" asp-for="City" />
-                                <span asp-validation-for="City" class="text-danger"></span>
-                            </div>
+						<div class="row">
+							<div class="col-md-5 mb-3">
+								<!-- TODO: Add label, input and validation tag helper for City property -->
+								<label asp-for="City">City</label>
+								<input type="text" class="form-control" placeholder="New York" asp-for="City" />
+								<span asp-validation-for="City" class="text-danger"></span>
+							</div>
 
-                            <div class="col-md-4 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for State property -->
-                                <label asp-for="State">State</label>
-                                <input type="text" class="form-control" placeholder="NY" asp-for="State" />
-                                <span asp-validation-for="State" class="text-danger"></span>
-                            </div>
+							<div class="col-md-4 mb-3">
+								<!-- TODO: Add label, input and validation tag helper for State property -->
+								<label asp-for="State">State</label>
+								<input type="text" class="form-control" placeholder="NY" asp-for="State" />
+								<span asp-validation-for="State" class="text-danger"></span>
+							</div>
 
-                            <div class="col-md-3 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for PostalCode property -->
-                                <label asp-for="PostalCode">Postal Code</label>
-                                <input type="text" class="form-control" placeholder="10001" asp-for="PostalCode" />
-                                <span asp-validation-for="PostalCode" class="text-danger"></span>
-                            </div>
+							<div class="col-md-3 mb-3">
+								<!-- TODO: Add label, input and validation tag helper for PostalCode property -->
+								<label asp-for="PostalCode">Postal Code</label>
+								<input type="text" class="form-control" placeholder="10001" asp-for="PostalCode" />
+								<span asp-validation-for="PostalCode" class="text-danger"></span>
+							</div>
 
-                            <div class="col-md-12 mb-3">
-                                <!-- TODO: Add label, input and validation tag helper for Role property -->
-                                <label asp-for="Role" class="form-label">Role</label>
-                                <select class="form-select" asp-for="Role" asp-items="Model.RoleList">
-                                    <option disabled selected>- Select Role -</option>
-                                </select>
-                                @* <span asp-validation-for="Role" class="text-danger"></span> *@
-                            </div>
-                        </div>
+							@if (User.IsInRole(SD.RoleAdmin))
+							{
+								<div class="col-md-12 mb-3">
+									<!-- TODO: Add label, input and validation tag helper for Role property -->
+									<label asp-for="Role" class="form-label">Role</label>
+									<select class="form-select" asp-for="Role" asp-items="Model.RoleList">
+										<option disabled selected>- Select Role -</option>
+									</select>
+									@* <span asp-validation-for="Role" class="text-danger"></span> *@
+								</div>
+							}
+						</div>
 
-                        <button type="submit" class="btn btn-accent btn-lg w-100 mb-3">
-                            <i class="bi bi-person-check me-2"></i>Register
-                        </button>
-                    </form>
+						<button type="submit" class="btn btn-accent btn-lg w-100 mb-3">
+							<i class="bi bi-person-check me-2"></i>Register
+						</button>
+					</form>
 
-                    <hr class="my-4" />
+					<hr class="my-4" />
 
-                    <div class="text-center">
-                        <!-- TODO: Add Link -->
-                        <p class="mb-0">Already have an account? <a asp-controller="Account" asp-action="Login" asp-route-ReturnUrl="@ViewData["ReturnUrl"]" class="fw-semibold text-decoration-none" style="color: #17A34A;">Log in</a></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+					<div class="text-center">
+						<!-- TODO: Add Link -->
+						<p class="mb-0">Already have an account? <a asp-controller="Account" asp-action="Login" asp-route-ReturnUrl="@ViewData["ReturnUrl"]" class="fw-semibold text-decoration-none" style="color: #17A34A;">Log in</a></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+	<partial name="_ValidationScriptsPartial" />
 }
