@@ -1,0 +1,99 @@
+<!-- <p>data-explorer works!</p> -->
+<div class="min-h-scree bg-slate-100 p-4 md:p-8">
+    <div class="mx-auto mx-w-7xl">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-800">
+                Smart Data Explorer
+            </h1>
+
+            <p class="mt-2 text-slate-600">
+                Explore, search, and navigate through your data
+            </p>
+        </div>
+
+        <!-- Search Input: Captures user input and passes it to the component's search method. -->
+        <div class="mb-6">
+            <input #searchInput type="text" placeholder="Search posts by title, description, or category..."
+                (input)="onSearch(searchInput.value)"
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+        </div>
+
+        <!-- Loading State: Displays a loading message while posts are being fetched. -->
+        @if(loading()){
+        <div class="rounded-lg bg-white p-8 text-center shadow-sm">
+            <p class="font-medium text-blue-600">
+                Loading posts...
+            </p>
+        </div>
+        }
+
+        <!-- Error State: Displays an error message if the API request fails. -->
+        @else if (error()) {
+        <div class="rounded-lg bg-red-50 p-6 text-center">
+            <p class="font-medium text-red-600">
+                {{error()}}
+            </p>
+        </div>
+        }
+
+        <!-- Posts Section: Displays the posts when data is available. -->
+        @else if (posts().length > 0){
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Iterates through the posts signal and tracks each post using its unique ID. -->
+            @for(post of posts(); track post.id){
+            <div class="rounded-xl bg-white p-6 shadow-sm transition hover:-transition-y-1 hover:shadow-md">
+                <!-- Displays the post category and formatted date. -->
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
+                        {{post.category}}
+                    </span>
+
+                    <span class="text-sm text-slate-500">
+                        {{post.date}}
+                    </span>
+                </div>
+
+                <!-- Displays the post title. -->
+                <h2 class="mb-3 text-lg font-semibold text-slate-800">
+                    {{post.title}}
+                </h2>
+
+                <!-- Displays the post description. -->
+                <p class="text-sm leading-6 text-slate-600">
+                    {{post.body}}
+                </p>
+            </div>
+            }
+        </div>
+
+        <!-- Pagination: Provides Previous and Next navigation between pages. -->
+        <div class="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <!-- Displays the current page number using the currentPage signal. -->
+            <p class="text-sm font-medium text-slate-600">
+                Page {{currentPage()}}
+            </p>
+
+            <div class="flex gap-3">
+                <!-- Previous Button: Navigates to the previous page.
+                    Disabled on the first page or while a request is in progress. -->
+                <button type="button" (click)="previousPage()" [disabled]="currentPage() == 1 || loading()"
+                    class="rounded-lg bg-slate-700 px-5 py-2 5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40">Previous</button>
+
+                <!-- Next Button: Navigates to the next page.
+                    Disabled when there are no more records or while loading. -->
+                <button type="button" (click)="nextPage()" [disabled]="!hasMore() || loading()"
+                    class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40">Next</button>
+            </div>
+        </div>
+        }
+
+        <!-- No Results State: Displays a message when no matching posts are available. -->
+        @else {
+        <div class="rounded-lg bg-white p-8 text-center shadow-sm">
+            <p class="font-medium text-slate-600">
+                No posts found.
+            </p>
+        </div>
+        }
+    </div>
+</div>
