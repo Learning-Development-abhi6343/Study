@@ -4,27 +4,141 @@
         <name>CitiesManager.WebAPI</name>
     </assembly>
     <members>
-        <member name="T:CustomControllerBase">
+        <member name="T:CitiesManager.WebAPI.Controllers.CustomControllerBase">
             <summary>
-            
+            Provides shared ASP.NET Core MVC controller behavior for API controllers.
+            </summary>
+            <remarks>ApiController enables Web API conventions, and api/v{version:apiVersion}/[controller] defines
+            versioned controller routes.</remarks>
+        </member>
+        <member name="T:CitiesManager.WebAPI.Controllers.TestController">
+            <summary>
+            Provides test endpoints for the ASP.NET Core application.
+            </summary>
+            <remarks>Inherits controller behavior from CustomControllerBase and exposes routes under the Test
+            route.</remarks>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.TestController.GetHello">
+            <summary>
+            Returns a hello world message.
+            </summary>
+            <returns>The string "Hello World from GetHello".</returns>
+        </member>
+        <member name="T:CitiesManager.WebAPI.Controllers.V1.CitiesController">
+            <summary>
+            Provides API operations for retrieving, creating, updating, and deleting cities.
             </summary>
         </member>
-        <member name="M:CitiesManager.WebAPI.Controllers.v1.CitiesController.GetCities">
+        <member name="F:CitiesManager.WebAPI.Controllers.V1.CitiesController._db">
+            <summary>
+            The application database context used for data access.
+            </summary>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V1.CitiesController.#ctor(CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext)">
+            <summary>Initializes a new instance of the <see cref="T:CitiesManager.WebAPI.Controllers.V1.CitiesController" /> class.</summary>
+            <param name="db">The application database context.</param>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V1.CitiesController.GetCities">
+            <summary>
+            Retrieves all cities.
+            </summary>
+            <returns>A task that represents the asynchronous operation. The task result contains all cities.</returns>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V1.CitiesController.GetCity(System.Guid)">
+            <summary>
+            Retrieves a city by its unique identifier.
+            </summary>
+            <param name="cityid">The unique identifier of the city to retrieve.</param>
+            <returns>The matching city when found; otherwise, a problem response with status code 400 for an invalid city ID.</returns>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V1.CitiesController.PutCity(System.Nullable{System.Guid},CitiesManager.WebAPI.Models.City)">
+            <summary>
+            Updates the name of an existing city.
+            </summary>
+            <param name="cityid">The identifier of the city to update.</param>
+            <param name="city">The city data containing the identifier and updated name.</param>
+            <returns>A bad request when the identifiers do not match, a not found response when the city does not exist, or a no
+            content response after the update.</returns>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V1.CitiesController.PostCity(CitiesManager.WebAPI.Models.City)">
+            <summary>
+            Creates a city and saves it to the database.
+            </summary>
+            <remarks>Only <see cref="P:CitiesManager.WebAPI.Models.City.CityID"/> and <see cref="P:CitiesManager.WebAPI.Models.City.CityName"/> are bound for this
+            action.</remarks>
+            <param name="city">The city to create.</param>
+            <returns>A created response containing the city and its retrieval location.</returns>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V1.CitiesController.DeleteCity(System.Nullable{System.Guid})">
+            <summary>
+            Deletes the city identified by the specified city ID.
+            </summary>
+            <param name="cityid">The unique ID of the city to delete.</param>
+            <returns>A no-content response when deleted; otherwise, a not-found response.</returns>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V1.CitiesController.CityExists(System.Nullable{System.Guid})">
+            <summary>
+            Determines whether a city exists with the specified city identifier.
+            </summary>
+            <param name="cityid">The unique identifier of the city.</param>
+            <returns><see langword="true"/> when a city with the specified identifier exists; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="T:CitiesManager.WebAPI.Controllers.V2.CitiesController">
+            <summary>
+            Provides API operations for retrieving cities.
+            </summary>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V2.CitiesController.#ctor(CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CitiesManager.WebAPI.Controllers.V2.CitiesController"/> class.
+            </summary>
+            <param name="db">The application database context.</param>
+        </member>
+        <member name="M:CitiesManager.WebAPI.Controllers.V2.CitiesController.GetCities">
             <summary>
             To get list of cities (including city ID and city name) from 'cities' table.
             </summary>
-            <returns></returns>
+            <returns>A task that represents the asynchronous operation. The task result contains an action result with a collection of nullable city names sorted in ascending order.</returns>
         </member>
-        <member name="T:CitiesManager.WebAPI.Controllers.v2.CitiesController">
+        <member name="T:CitiesManager.WebAPI.Controllers.WeatherForecastController">
             <summary>
-            
+            Provides weather forecast data for API clients.
             </summary>
         </member>
-        <member name="M:CitiesManager.WebAPI.Controllers.v2.CitiesController.GetCities">
+        <member name="M:CitiesManager.WebAPI.Controllers.WeatherForecastController.Get">
             <summary>
-            To get list of cities (including city ID and city name) from 'cities' table.
+            Retrieves a forecast for the next five days.
             </summary>
-            <returns></returns>
+            <remarks>Forecast dates and temperature values are generated for demonstration
+            purposes.</remarks>
+            <returns>An enumerable collection of weather forecasts.</returns>
+        </member>
+        <member name="T:CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext">
+            <summary>
+            Provides access to and configuration for the application's database entities.
+            </summary>
+        </member>
+        <member name="M:CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)">
+            <summary>
+            Initializes a new instance of the <see cref="T:CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext"/> class.
+            </summary>
+            <param name="options">The options for configuring the database context.</param>
+        </member>
+        <member name="M:CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext"/> class.
+            </summary>
+        </member>
+        <member name="P:CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext.Cities">
+            <summary>
+            Gets or sets the cities in the application database.
+            </summary>
+        </member>
+        <member name="M:CitiesManager.WebAPI.DatabaseContext.ApplicationDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Configures the entity model and seeds initial city data.
+            </summary>
+            <param name="modelBuilder">The builder used to configure the entity model.</param>
         </member>
         <member name="T:CitiesManager.WebAPI.Migrations._20261117173929_Initial">
             <inheritdoc />
@@ -49,6 +163,45 @@
         </member>
         <member name="M:CitiesManager.WebAPI.Migrations._20261120152314_CityNameRequired.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
             <inheritdoc />
+        </member>
+        <member name="T:CitiesManager.WebAPI.Models.City">
+            <summary>
+            Represents a city.
+            </summary>
+            <remarks>A city has a unique identifier and a name.</remarks>
+        </member>
+        <member name="P:CitiesManager.WebAPI.Models.City.CityID">
+            <summary>Gets or sets the unique identifier of the city.</summary>
+            <value>The city's unique identifier.</value>
+        </member>
+        <member name="P:CitiesManager.WebAPI.Models.City.CityName">
+            <summary>Gets or sets the city name.</summary>
+            <value>The city name, which must not be blank.</value>
+        </member>
+        <member name="T:CitiesManager.WebAPI.WeatherForecast">
+            <summary>
+            Represents weather forecast data for a specific date.
+            </summary>
+        </member>
+        <member name="P:CitiesManager.WebAPI.WeatherForecast.Date">
+            <summary>
+            Gets or sets the date.
+            </summary>
+        </member>
+        <member name="P:CitiesManager.WebAPI.WeatherForecast.TemperatureC">
+            <summary>
+            Gets or sets the temperature in degrees Celsius.
+            </summary>
+        </member>
+        <member name="P:CitiesManager.WebAPI.WeatherForecast.TemperatureF">
+            <summary>
+            Gets the temperature in degrees Fahrenheit.
+            </summary>
+        </member>
+        <member name="P:CitiesManager.WebAPI.WeatherForecast.Summary">
+            <summary>
+            Gets or sets the summary.
+            </summary>
         </member>
         <member name="T:Program">
             <summary>

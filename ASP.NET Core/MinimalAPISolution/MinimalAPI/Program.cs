@@ -2,9 +2,6 @@
 // Copyright (c) PlaceholderCompany. All rights reserved.
 // </copyright>
 
-using System.Text.Json;
-using Microsoft.AspNetCore.Mvc;
-using MinimalAPI.Models;
 using MinimalAPI.RouteGroups;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,7 +14,7 @@ var app = builder.Build();
 //    ];
 
 // var mapGroup = app.MapGroup("/products");
-var group = app.MapGroup("/products").ProductsAPI();
+app.MapGroup("/products").ProductsAPI();
 
 // Get /porducts
 // app.MapGet("/products", async (HttpContext context) =>

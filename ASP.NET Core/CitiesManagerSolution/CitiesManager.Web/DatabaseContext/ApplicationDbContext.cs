@@ -1,24 +1,42 @@
-﻿using CitiesManager.WebAPI.Models;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
+﻿// <copyright file="ApplicationDbContext.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace CitiesManager.WebAPI.DatabaseContext
 {
+    using CitiesManager.WebAPI.Models;
+    using Microsoft.EntityFrameworkCore;
+
+    /// <summary>
+    /// Provides access to and configuration for the application's database entities.
+    /// </summary>
     public class ApplicationDbContext : DbContext
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ApplicationDbContext"/> class.
+        /// </summary>
+        /// <param name="options">The options for configuring the database context.</param>
         public ApplicationDbContext(DbContextOptions options)
             : base(options)
         {
-
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ApplicationDbContext"/> class.
+        /// </summary>
         public ApplicationDbContext()
         {
-
         }
 
+        /// <summary>
+        /// Gets or sets the cities in the application database.
+        /// </summary>
         public virtual DbSet<City> Cities { get; set; }
 
+        /// <summary>
+        /// Configures the entity model and seeds initial city data.
+        /// </summary>
+        /// <param name="modelBuilder">The builder used to configure the entity model.</param>
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

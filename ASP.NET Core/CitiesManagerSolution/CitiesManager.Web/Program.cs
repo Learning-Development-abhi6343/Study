@@ -6,7 +6,6 @@ using Asp.Versioning;
 using CitiesManager.WebAPI.DatabaseContext;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,7 +24,7 @@ builder.Services.AddApiVersioning(config =>
     // config.ApiVersionReader = new QueryStringApiVersionReader();  // Reads version number from request query string called "api-version". Eg: api-version=1.0
 
     // config.ApiVersionReader = new HeaderApiVersionReader("api-version"); // Reads version number from the "api-version" request header.
-    config.DefaultApiVersion = new ApiVersion(1, 0);
+    // config.DefaultApiVersion = new ApiVersion(1, 0);
     config.AssumeDefaultVersionWhenUnspecified = true;
 }).AddMvc();
 
@@ -40,8 +39,8 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, "api.xml"));
 
-    options.SwaggerDoc("v1", new OpenApiInfo() { Title = "Cites Web API", Version = "1.0" });
-    options.SwaggerDoc("v2", new OpenApiInfo() { Title = "Cites Web API", Version = "2.0" });
+    options.SwaggerDoc("v1", new() { Title = "Cites Web API", Version = "1.0" });
+    options.SwaggerDoc("v2", new() { Title = "Cites Web API", Version = "2.0" });
 }); // Generates OpenAPI specification
 
 builder.Services.AddApiVersioning().AddApiExplorer(options =>
@@ -55,11 +54,11 @@ var app = builder.Build();
 app.UseHsts();
 app.UseHttpsRedirection();
 
-app.UseSwagger(); // Creates endpoint for swaager.json
+app.UseSwagger(); // Creates endpoint for swagger.json
 app.UseSwaggerUI(options =>
 {
-    options.SwaggerEndpoint("/swagger/v1/swagger.json", "1/0");
-    options.SwaggerEndpoint("/swagger/v2/swagger.json", "2/0");
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "1.0");
+    options.SwaggerEndpoint("/swagger/v2/swagger.json", "2.0");
 }); // Creates swagger UI for testing all Web API endpoints / action methods
 
 app.UseAuthorization();

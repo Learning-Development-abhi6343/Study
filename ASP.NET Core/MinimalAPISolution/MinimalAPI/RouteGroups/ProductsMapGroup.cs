@@ -6,32 +6,38 @@ namespace MinimalAPI.RouteGroups
 {
     using System.ComponentModel.DataAnnotations;
     using System.Text.Json;
-    using Microsoft.AspNetCore.Http.HttpResults;
     using Microsoft.AspNetCore.Mvc;
-    using Microsoft.Extensions.Validation;
     using MinimalAPI.EndPointFilters;
     using MinimalAPI.Models;
 
+    /// <summary>
+    /// Provides a grouping for product-related mappings.
+    /// </summary>
     public static class ProductsMapGroup
     {
-        private readonly static List<Product> products =
+        private static readonly List<Product> Products =
             [
                 new() { Id = 1, ProductName = "Smart Phone" },
                 new() { Id = 2, ProductName = "Smart TV" },
             ];
 
+        /// <summary>
+        /// Maps endpoints for listing, retrieving, creating, updating, and deleting products, including validation for product creation.
+        /// </summary>
+        /// <param name="group">The route group to which the product endpoints are added.</param>
+        /// <returns>The route group with the product endpoints configured.</returns>
         public static RouteGroupBuilder ProductsAPI(this RouteGroupBuilder group)
         {
             // Get /porducts
             group.MapGet("/", async (HttpContext context) =>
             {
-                await context.Response.WriteAsync(JsonSerializer.Serialize(products));
+                await context.Response.WriteAsync(JsonSerializer.Serialize(Products));
             });
 
             // GET/products/{id}
             group.MapGet("/{id:int}", async (HttpContext context, int id) =>
             {
-                var product = products.FirstOrDefault(temp => temp.Id == id);
+                var product = Products.FirstOrDefault(temp => temp.Id == id);
                 if (product == null)
                 {
                     context.Response.StatusCode = 400; // Bad request
@@ -44,7 +50,7 @@ namespace MinimalAPI.RouteGroups
 
             group.MapPost("/", async (HttpContext context, Product product) =>
             {
-                products.Add(product);
+                Products.Add(product);
 
                 // await context.Response.WriteAsync("Product Added");
                 // Sample Response:
@@ -79,7 +85,7 @@ namespace MinimalAPI.RouteGroups
             // PUT /products/{id}
             group.MapPut("/{id}", async (HttpContext context, int id, [FromBody] Product product) =>
             {
-                var productFromCollection = products.FirstOrDefault(temp => temp.Id == id);
+                var productFromCollection = Products.FirstOrDefault(temp => temp.Id == id);
                 if (productFromCollection == null)
                 {
                     context.Response.StatusCode = 400; // Bad request
@@ -95,7 +101,7 @@ namespace MinimalAPI.RouteGroups
             // DELETE /products/{id}
             group.MapDelete("/{id}", async (HttpContext context, int id) =>
             {
-                var productFromCollection = products.FirstOrDefault(temp => temp.Id == id);
+                var productFromCollection = Products.FirstOrDefault(temp => temp.Id == id);
                 if (productFromCollection == null)
                 {
                     // context.Response.StatusCode = 400; // Bad request
@@ -109,7 +115,7 @@ namespace MinimalAPI.RouteGroups
                         });
                 }
 
-                products.Remove(productFromCollection);
+                Products.Remove(productFromCollection);
 
                 // await context.Response.WriteAsync("Product Deleted");
                 return Results.Ok(new { message = "Product Deleted" });
