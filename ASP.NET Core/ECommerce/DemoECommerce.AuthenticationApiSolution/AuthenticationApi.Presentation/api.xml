@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AuthenticationApi.Presentation</name>
+    </assembly>
+    <members>
+        <member name="T:AuthenticationApi.Presentation.Controllers.AuthenticationController">
+            <summary>
+            Handles authentication requests.
+            </summary>
+            <param name="userInterface">The user service used for authentication.</param>
+        </member>
+        <member name="M:AuthenticationApi.Presentation.Controllers.AuthenticationController.#ctor(AuthenticationApi.Application.Interfaces.IUser)">
+            <summary>
+            Handles authentication requests.
+            </summary>
+            <param name="userInterface">The user service used for authentication.</param>
+        </member>
+        <member name="M:AuthenticationApi.Presentation.Controllers.AuthenticationController.Register(AuthenticationApi.Application.DTOs.AppUserDTO)">
+            <summary>
+            Registers a new application user.
+            </summary>
+            <param name="appUserDTO">The user information required for registration.</param>
+            <returns>A task that resolves to an HTTP 200 response with the registration result on success, or an HTTP 400 response if validation or registration fails.</returns>
+        </member>
+        <member name="M:AuthenticationApi.Presentation.Controllers.AuthenticationController.Login(AuthenticationApi.Application.DTOs.LoginDTO)">
+            <summary>
+            Authenticates a user using the provided login credentials.
+            </summary>
+            <param name="loginDTO">The user's login credentials.</param>
+            <returns>A task that represents the asynchronous operation. The result contains an HTTP 200 response if authentication succeeds, or an HTTP 400 response if validation or authentication fails.</returns>
+        </member>
+        <member name="M:AuthenticationApi.Presentation.Controllers.AuthenticationController.GetUser(System.Int32)">
+            <summary>
+            Retrieves a user by their identifier.
+            </summary>
+            <param name="id">The positive identifier of the user to retrieve.</param>
+            <returns>A task that represents the asynchronous operation. The result contains the user if found, a bad request response if the identifier is invalid, or a not found response if the user does not exist.</returns>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>

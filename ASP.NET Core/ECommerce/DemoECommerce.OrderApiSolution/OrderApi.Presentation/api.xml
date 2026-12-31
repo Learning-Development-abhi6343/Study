@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>OrderApi.Presentation</name>
+    </assembly>
+    <members>
+        <member name="T:OrderApi.Presentation.Controllers.OrdersController">
+            <summary>
+            Handles HTTP requests related to orders.
+            </summary>
+            <param name="orderInterface">The interface for accessing order data.</param>
+            <param name="orderService">The service for processing order operations.</param>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.#ctor(OrderApi.Application.Interfaces.IOrder,OrderApi.Application.Services.IOrderService)">
+            <summary>
+            Handles HTTP requests related to orders.
+            </summary>
+            <param name="orderInterface">The interface for accessing order data.</param>
+            <param name="orderService">The service for processing order operations.</param>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.GetOrders">
+            <summary>
+            Retrieves all orders and converts them to order DTOs.
+            </summary>
+            <returns>
+            A task that represents the asynchronous operation. The result contains the order DTOs or a 404 Not Found response if no orders or converted DTOs are available.
+            </returns>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.GetOrder(System.Int32)">
+            <summary>
+            Retrieves an order by its identifier.
+            </summary>
+            <param name="id">The identifier of the order to retrieve.</param>
+            <returns>A task that resolves to an HTTP 200 response containing the order DTO, or an HTTP 404 response if the order is not found.</returns>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.GetClientOrders(System.Int32)">
+            <summary>
+            Retrieves orders for the specified client.
+            </summary>
+            <param name="clientId">The positive identifier of the client.</param>
+            <returns>A task that resolves to an HTTP 200 response containing the orders, HTTP 400 if the client identifier is invalid, or HTTP 404 if no orders are found.</returns>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.GetOrderDetails(System.Int32)">
+            <summary>
+            Retrieves the details of the specified order.
+            </summary>
+            <param name="orderId">The positive identifier of the order.</param>
+            <returns>A task that resolves to an HTTP 200 response with the order details, HTTP 400 if the identifier is invalid, or HTTP 404 if the order is not found.</returns>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.CreateOrder(OrderApi.Application.DTOs.OrderDTO)">
+            <summary>
+            Validates and creates a new order asynchronously.
+            </summary>
+            <param name="orderDTO">The order details to create.</param>
+            <returns>A task that returns an OK response if the order is created successfully, or a Bad Request response if validation or creation fails.</returns>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.UpdateOrder(OrderApi.Application.DTOs.OrderDTO)">
+            <summary>
+            Updates an existing order using the provided order details.
+            </summary>
+            <param name="orderDTO">The order details to update.</param>
+            <returns>A task containing an HTTP 200 response if the update succeeds or an HTTP 400 response if it fails.</returns>
+        </member>
+        <member name="M:OrderApi.Presentation.Controllers.OrdersController.DeleteOrder(OrderApi.Application.DTOs.OrderDTO)">
+            <summary>
+            Asynchronously deletes the specified order.
+            </summary>
+            <param name="orderDTO">The data transfer object representing the order to delete.</param>
+            <returns>A task that resolves to an HTTP 200 response if deletion succeeds or an HTTP 400 response if it fails.</returns>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>
